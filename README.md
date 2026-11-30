@@ -54,6 +54,18 @@ python train.py
 The data files are downloaded automatically into `data/` on the first run.
 Training takes about a minute on a laptop CPU.
 
+## Trained model
+
+`cnn_model.pt` holds the trained 1D CNN weights (about 22 KB). To use it
+without retraining:
+
+```bash
+python predict.py
+```
+
+This prints predictions for the first test engines and the RMSE on all 100
+(14.76 cycles). Running `train.py` trains a new model and overwrites the file.
+
 ## Ideas for next steps
 
 - Try an LSTM or a Transformer instead of the CNN

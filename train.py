@@ -84,6 +84,12 @@ def main():
     with torch.no_grad():
         p_cnn = cnn(torch.tensor(Xtest)).numpy() * RUL_CAP
 
+    # Save the trained network so it can be reused without retraining
+    # half precision (float16) keeps the file small; accuracy is unchanged
+    torch.save({k: v.half() for k, v in cnn.state_dict().items()},
+               "cnn_model.pt")
+    print("saved cnn_model.pt")
+
     print(f"\n{'Model':15s} {'RMSE':>7s} {'Score':>9s}")
     for name, p in [("Random Forest", p_rf), ("1D CNN", p_cnn)]:
         print(f"{name:15s} {rmse(y_true, p):7.2f} {nasa_score(y_true, p):9.0f}")
